@@ -194,6 +194,8 @@ class Bot:
                     continue
                 if mint.creator_sell > CREATOR_SELL_MAX:
                     continue
+                if self.flow_ratio(mint, slot) < 1.0:
+                    continue
                 amount = min(mint.real // 100, STAKE)
                 candidates.append((3, mint.real, mint_id, amount))
         candidates.sort(key=lambda item: (-item[0], -item[1], item[2]))
